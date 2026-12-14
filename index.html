@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CI flakiness</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CI flakiness — <span id="repo"></span></h1>
+    <p class="meta">Updated <span id="updated"></span> · <span id="range"></span></p>
+  </header>
+
+  <main>
+    <section class="card chart">
+      <div class="chart-head">
+        <h2 id="chart-title"></h2>
+        <span class="rate" id="chart-rate"></span>
+        <span class="sub" id="chart-sub"></span>
+      </div>
+      <svg id="chart"></svg>
+      <div id="tooltip"></div>
+    </section>
+
+    <aside class="card sidebar">
+      <input id="tree-filter" type="search" placeholder="Filter workflows and jobs…" autocomplete="off">
+      <div id="tree"></div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

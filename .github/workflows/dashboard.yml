@@ -1,0 +1,65 @@
+name: CI flakiness dashboard
+
+# Collects the workflow runs of the calling repository and publishes a
+# flakiness dashboard to its GitHub Pages. Reusable: other repositories call
+# this workflow instead of copying it.
+#
+# The run history is kept in the Actions cache, so nothing is committed to
+# the repository and no gh-pages branch is needed.
+on:
+  workflow_call:
+    inputs:
+      days:
+        description: Days of history to collect on the first run.
+        type: number
+        default: 14
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: ci-flakiness-dashboard
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish CI dashboard
+    runs-on: ubuntu-latest
+    outputs:
+      url: ${{ steps.url.outputs.url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: SimoneDutto/flakiness-dashboard-action
+          path: dashboard
+      - name: Restore run history
+        uses: actions/cache@v4
+        with:
+          path: site/data.json
+          key: ci-dashboard-history-${{ github.repository }}-${{ github.run_id }}
+          restore-keys: |
+            ci-dashboard-history-${{ github.repository }}-
+      - name: Collect runs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p site
+          cp dashboard/{index.html,style.css,app.js} site/
+          bash dashboard/collect.sh "${{ github.repository }}" "${{ inputs.days }}" site/data.json
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: url
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER}"
+          repo="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repo" == "$owner.github.io" ]]; then
+            echo "url=https://${owner}.github.io/" >> "$GITHUB_OUTPUT"
+          else
+            echo "url=https://${owner}.github.io/${repo}/" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy
+        uses: actions/deploy-pages@v4

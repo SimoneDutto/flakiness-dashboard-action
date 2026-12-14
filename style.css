@@ -1,0 +1,162 @@
+:root {
+  --bg: #f6f8fa;
+  --card: #fff;
+  --text: #1f2328;
+  --muted: #59636e;
+  --border: #d1d9e0;
+  --accent: #0969da;
+  --fail: #cf222e;
+  --ok: #1a7f37;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  padding: 1rem 2rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+header h1 { margin: 0; font-size: 1.25rem; }
+.meta { color: var(--muted); font-size: .85rem; }
+
+
+label {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  font-size: .9rem;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 24rem;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  align-items: start;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.chart { padding: 1rem 1.25rem; }
+
+.chart-head {
+  display: flex;
+  align-items: baseline;
+  gap: .75rem;
+  margin-bottom: .5rem;
+}
+
+.chart-head h2 { margin: 0; font-size: 1rem; }
+.rate { font-size: 1.5rem; font-weight: 700; color: var(--fail); }
+.rate.ok { color: var(--ok); }
+.sub { color: var(--muted); font-size: .85rem; }
+
+#chart { width: 100%; height: 380px; display: block; }
+
+#tooltip {
+  position: fixed;
+  display: none;
+  padding: .5rem .7rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: .85rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .12);
+  pointer-events: none;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 8rem);
+}
+
+#tree-filter {
+  padding: .6rem .75rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  font-size: .9rem;
+}
+
+#tree { overflow: auto; }
+
+.workflow { border-bottom: 1px solid #eaeef2; }
+.workflow:last-child { border-bottom: 0; }
+
+/* One row per workflow: the primary list. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem .75rem;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.row:hover { background: var(--bg); }
+.row.all { border-bottom: 1px solid var(--border); font-weight: 700; }
+
+/* Jobs are secondary: hidden until the "N jobs" toggle is opened. */
+.jobs > summary {
+  padding: .15rem .75rem .35rem 1.25rem;
+  font-size: .75rem;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.jobs > summary::-webkit-details-marker { display: none; }
+.jobs > summary::before { content: "▸ "; }
+.jobs[open] > summary::before { content: "▾ "; }
+.jobs > summary:hover { color: var(--accent); }
+
+.job {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .3rem .75rem .3rem 1.75rem;
+  font-size: .8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.job:hover { background: var(--bg); color: var(--text); }
+
+.rate-cell {
+  margin-left: auto;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar {
+  width: 4rem;
+  height: .4rem;
+  border-radius: 4px;
+  background: #eff2f5;
+  overflow: hidden;
+  flex: none;
+}
+
+.bar > span { display: block; height: 100%; background: var(--fail); }
+
+.selected { background: #ddf4ff !important; }
+.selected .rate-cell { color: var(--accent); font-weight: 600; }
+
+.empty { padding: 1.5rem; color: var(--muted); font-size: .9rem; }
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+}
